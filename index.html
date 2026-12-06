@@ -1003,6 +1003,31 @@ function markInstalled(){
     if (p) p.style.display = 'none';
   });
 }
+function browserKind(){
+  var ua = (navigator.userAgent || '');
+  if (/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Messenger|; wv\)/.test(ua)) return 'inapp';
+  if (/iPhone|iPad|iPod/.test(ua)) return 'ios';
+  if (/SamsungBrowser/.test(ua)) return 'samsung';
+  if (/Firefox/.test(ua)) return 'firefox';
+  if (/Chrome|CriOS|EdgA|OPR/.test(ua)) return 'chrome';
+  return 'other';
+}
+function fillInstallPanel(panel){
+  var kind = browserKind();
+  if (kind === 'inapp'){
+    panel.innerHTML = '<p style="margin:0 0 8px"><b>أنت فاتح الرابط من داخل تطبيق (فيسبوك أو واتساب) — ومتصفح التطبيقات ده مفيهوش تثبيت.</b></p>'
+      + '<a href="intent://haseen-adhkar.github.io/#Intent;scheme=https;package=com.android.chrome;end" style="display:block;text-align:center;background:var(--emerald);color:#fff;border-radius:12px;padding:12px 10px;font-weight:800;text-decoration:none;margin:0 0 8px">افتح في متصفح كروم وثبّت من هناك</a>'
+      + '<p style="margin:0">أو من علامة ⋮ فوق اختر: <b>فتح في المتصفح</b>، وبعد ما يفتح في كروم دوس زر التحميل تاني.</p>';
+  } else if (kind === 'ios'){
+    panel.innerHTML = '<p style="margin:0"><b>لآيفون:</b> من زر المشاركة اختر: <b>إضافة إلى الشاشة الرئيسية</b>.</p>';
+  } else if (kind === 'samsung'){
+    panel.innerHTML = '<p style="margin:0"><b>لتثبيت «حصين»:</b> من قائمة المتصفح ☰ اختر: <b>إضافة صفحة إلى</b> ثم <b>الشاشة الرئيسية</b>. أو افتح الرابط في متصفح كروم ودوس زر التحميل.</p>';
+  } else if (kind === 'firefox'){
+    panel.innerHTML = '<p style="margin:0"><b>لتثبيت «حصين»:</b> من قائمة المتصفح ⋮ اختر: <b>تثبيت</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.</p>';
+  } else {
+    panel.innerHTML = '<p style="margin:0"><b>لتثبيت «حصين» على أندرويد (متصفح كروم):</b> من قائمة المتصفح ⋮ اختر: <b>تثبيت التطبيق</b>.</p>';
+  }
+}
 function onInstallTap(where){
   if (deferredInstallPrompt){
     var ev = deferredInstallPrompt; deferredInstallPrompt = null;
@@ -1013,7 +1038,7 @@ function onInstallTap(where){
     return;
   }
   var panel = $('install-panel-' + where);
-  if (panel) panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+  if (panel){ fillInstallPanel(panel); panel.style.display = (panel.style.display === 'block') ? 'none' : 'block'; }
 }
 window.addEventListener('beforeinstallprompt', function(e){
   e.preventDefault();
