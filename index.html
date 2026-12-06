@@ -85,6 +85,13 @@
   .btn{ border-radius:12px; padding:11px 16px; font-family:inherit; font-weight:800; cursor:pointer; border:1px solid var(--line); background:var(--card); color:var(--ink); }
   .btn-gold{ background:var(--gold); border-color:var(--gold); color:#231900; }
   .btn-emerald{ background:var(--emerald); border-color:var(--emerald); color:#fff; }
+  .install-btn{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; background:linear-gradient(135deg,var(--emerald),var(--emerald-dark)); color:#fff; border:2px solid var(--gold); border-radius:16px; padding:16px 14px; font-family:inherit; font-size:1.18rem; font-weight:800; cursor:pointer; box-shadow:0 5px 16px rgba(11,92,71,.35); margin-bottom:14px; }
+  .install-btn:active{ transform:scale(.98); }
+  .install-btn.installed{ background:var(--card); color:var(--emerald); border-color:var(--emerald); box-shadow:none; cursor:default; }
+  html[data-theme="dark"] .install-btn.installed{ color:#3ECF9F; }
+  .install-panel{ background:var(--card); border:1px solid var(--gold); border-radius:14px; padding:13px 15px; margin:-4px 0 14px; font-size:.95rem; line-height:2; }
+  .install-panel b{ color:var(--emerald-dark); }
+  html[data-theme="dark"] .install-panel b{ color:#3ECF9F; }
   .row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px dashed var(--line); }
   .row:last-child{ border-bottom:none; }
   .switch{ position:relative; width:52px; height:30px; flex:none; }
@@ -126,8 +133,18 @@
   <!-- ===== الرئيسية ===== -->
   <section class="screen show" id="screen-home">
     <div class="dedication" style="text-align:center;padding:14px 12px 10px;margin-bottom:12px">
-      <p style="font-family:'Amiri',serif;font-size:1.15rem;line-height:1.9;color:var(--gold,#C9A227);margin:0">الفقير لعفو ربه، غفر الله له ولأهله، صدقة جارية عنه وعن المسلمين</p>
-      <p style="font-family:'Amiri',serif;font-size:0.98rem;color:var(--gold,#C9A227);opacity:.85;margin:2px 0 0">محمد بن السيد غبن</p>
+      <p style="font-family:'Amiri',serif;font-size:1.15rem;line-height:1.9;color:var(--gold,#C9A227);margin:0">قام بإعداده الفقير لعفو ربه محمد بن السيد غبن، غفر الله له ولأهله، وهو صدقة جارية عنهم وعن المسلمين</p>
+    </div>
+
+    <div id="install-wrap-home">
+      <button class="install-btn" id="install-btn-home" onclick="onInstallTap('home')">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v10.2m0 0L8.2 9.4M12 13.2l3.8-3.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span id="install-label-home">تحميل البرنامج مباشرة</span>
+      </button>
+      <div class="install-panel" id="install-panel-home" style="display:none">
+        <p style="margin:0 0 6px"><b>لتثبيت «حصين» على أندرويد (متصفح كروم):</b> من قائمة المتصفح ⋮ اختر: <b>تثبيت التطبيق</b>.</p>
+        <p style="margin:0"><b>ولآيفون:</b> من زر المشاركة اختر: <b>إضافة إلى الشاشة الرئيسية</b>.</p>
+      </div>
     </div>
 
     <div class="card next-card" id="next-card">
@@ -170,12 +187,6 @@
     <input class="search" id="search" type="search" placeholder="ابحث في الأقسام والأذكار..." oninput="renderHome(this.value)">
     <div class="sec-head"><h2>فهرس الأقسام — بترتيب الكتاب</h2><span class="rule"></span></div>
     <div class="cat-grid" id="cat-grid"></div>
-
-    <div class="card" style="text-align:center;margin-top:18px">
-      <img src="assets/logo.png" alt="شعار حَصِين" style="width:150px;max-width:55%;border-radius:14px">
-      <h3 style="font-family:'Amiri',serif;font-size:1.5rem;margin:8px 0 4px">حَصِين</h3>
-      <p class="hint" style="margin:0">أذكار كتاب «حصن المسلم» للشيخ سعيد بن علي القحطاني — بنصّها الحرفي وتخريجها كما ورد في الكتاب، مرتّبة بترتيب أبوابه، مع وقت كل ذكر وتذكيرات بأوقاتها.</p>
-    </div>
 
     <div class="card" id="owner-profile" style="text-align:center;margin-top:18px">
       <div class="sec-head" style="justify-content:center;margin-top:0"><h2>صاحب البرنامج</h2></div>
@@ -286,6 +297,17 @@
       <p class="hint">التذكيرات الدورية نصوصها محفوظة داخل البرنامج وتعمل دون اتصال بالإنترنت، وتصل بين السابعة صباحًا والعاشرة مساءً.</p>
       <p class="hint">التذكيرات أدقّ ما تكون والبرنامج مثبَّت على جهازك والإشعارات مسموح بها؛ وقد يقيّد نظام الجهاز وصول الإشعارات إذا أُغلق البرنامج تمامًا لمدة طويلة.</p>
       <p class="hint" id="notif-status"></p>
+    </div>
+
+    <div id="install-wrap-settings">
+      <button class="install-btn" id="install-btn-settings" onclick="onInstallTap('settings')">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v10.2m0 0L8.2 9.4M12 13.2l3.8-3.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span id="install-label-settings">تحميل البرنامج مباشرة</span>
+      </button>
+      <div class="install-panel" id="install-panel-settings" style="display:none">
+        <p style="margin:0 0 6px"><b>لتثبيت «حصين» على أندرويد (متصفح كروم):</b> من قائمة المتصفح ⋮ اختر: <b>تثبيت التطبيق</b>.</p>
+        <p style="margin:0"><b>ولآيفون:</b> من زر المشاركة اختر: <b>إضافة إلى الشاشة الرئيسية</b>.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -960,6 +982,49 @@ function scheduleRotation(){
   }
 }
 
+/* ================= زر التحميل المباشر (تثبيت التطبيق) ================= */
+var deferredInstallPrompt = null;
+var INSTALL_PLACES = ['home', 'settings'];
+function isStandalone(){
+  try { if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; } catch(e){}
+  return !!(window.navigator && window.navigator.standalone === true);
+}
+function refreshInstallUI(){
+  if (!isStandalone()) return;
+  INSTALL_PLACES.forEach(function(k){
+    var w = $('install-wrap-' + k); if (w) w.style.display = 'none';
+  });
+}
+function markInstalled(){
+  INSTALL_PLACES.forEach(function(k){
+    var b = $('install-btn-' + k), l = $('install-label-' + k), p = $('install-panel-' + k);
+    if (l) l.textContent = 'تم التثبيت';
+    if (b){ b.classList.add('installed'); b.disabled = true; }
+    if (p) p.style.display = 'none';
+  });
+}
+function onInstallTap(where){
+  if (deferredInstallPrompt){
+    var ev = deferredInstallPrompt; deferredInstallPrompt = null;
+    try { ev.prompt(); } catch(e){}
+    if (ev.userChoice && typeof ev.userChoice.then === 'function'){
+      ev.userChoice.then(function(choice){ if (choice && choice.outcome === 'accepted') markInstalled(); });
+    }
+    return;
+  }
+  var panel = $('install-panel-' + where);
+  if (panel) panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+}
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  refreshInstallUI();
+});
+window.addEventListener('appinstalled', function(){
+  deferredInstallPrompt = null;
+  markInstalled();
+});
+
 /* ================= التهيئة والتوجيه ================= */
 function routeFromHash(){
   var h = location.hash || '';
@@ -972,6 +1037,7 @@ function routeFromHash(){
 function init(){
   try { history.replaceState({ haseenNav: 0 }, ''); } catch(e){}
   applySettings();
+  refreshInstallUI();
   renderCityOptions();
   updateLocTexts();
   refreshLocBanner();

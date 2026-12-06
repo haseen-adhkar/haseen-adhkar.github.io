@@ -1,5 +1,5 @@
 /* حصين — Service Worker: offline-first shell + data, notifications */
-var CACHE = 'haseen-v6';
+var CACHE = 'haseen-v8';
 var SHELL = [
   './',
   './index.html',
