@@ -1,5 +1,5 @@
 /* حصين — Service Worker: offline-first shell + data, notifications */
-var CACHE = 'haseen-v2';
+var CACHE = 'haseen-v6';
 var SHELL = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ var SHELL = [
   './manifest.webmanifest',
   './assets/icon-192.png',
   './assets/icon-512.png',
-  './assets/logo.png'
+  './assets/logo.png',
+  './assets/profile-card.png'
 ];
 
 self.addEventListener('install', function (e) {
